@@ -1,35 +1,72 @@
 -- NuclearX V3
--- Nuclear Timer + Reload System
+-- For your own Roblox Studio game
 
-local NuclearX = {
-    Version = "V3",
+local Players = game:GetService("Players")
+
+local Config = {
     ReloadTime = 15,
-    IsReady = true,
+    Ammo = 1,
+    MaxAmmo = 5,
+    RocketPower = 100,
+    RapidFireDelay = 2,
     IsReloading = false,
-    Ammo = 1
+    IsReady = true,
+    DamageStats = {}
 }
 
-function NuclearX:Reload()
-    if self.IsReloading or self.Ammo > 0 then
-        return
+local function Reload()
+    if Config.IsReloading or Config.Ammo >= Config.MaxAmmo then return end
+
+    Config.IsReloading = true
+    Config.IsReady = false
+
+    task.wait(Config.ReloadTime)
+
+    Config.Ammo = Config.MaxAmmo
+    Config.IsReady = true
+    Config.IsReloading = false
+
+    print("☢️ NUCLEAR READY!")
+end
+
+local function LaunchRocket(target)
+    if not target or not target.Character then return end
+    if Config.Ammo <= 0 then return end
+
+    Config.Ammo -= 1
+    print("🚀 Rocket launched at " .. target.Name)
+end
+
+local function MultiLaunch(target, amount)
+    for i = 1, amount do
+        LaunchRocket(target)
+        task.wait(Config.RapidFireDelay)
     end
-
-    self.IsReloading = true
-    self.IsReady = false
-
-    print("Nuclear Reloading...")
-
-    task.wait(self.ReloadTime)
-
-    self.Ammo = 1
-    self.IsReady = true
-    self.IsReloading = false
-
-    print("NUCLEAR READY!")
 end
 
-function NuclearX:GetStatus()
-    return self.IsReady and "READY" or "RELOADING"
+local function GetTargets()
+    return Players:GetPlayers()
 end
 
-return NuclearX
+local function DefenseSystem()
+    print("🛡️ Defense System Active")
+end
+
+local function PowerBoost(amount)
+    Config.RocketPower += amount
+end
+
+local function GetStats()
+    return Config.DamageStats
+end
+
+return {
+    Reload = Reload,
+    LaunchRocket = LaunchRocket,
+    MultiLaunch = MultiLaunch,
+    GetTargets = GetTargets,
+    DefenseSystem = DefenseSystem,
+    PowerBoost = PowerBoost,
+    GetStats = GetStats,
+    Config = Config
+}
