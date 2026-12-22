@@ -1,134 +1,135 @@
-– CART3R.JAILBREAK V3
-– UI SYSTEM - Roblox Studio
-– LocalScript
+-- NuclearX Ultimate
+-- Local UI Demo
 
-local Players = game:GetService(“Players”)
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 
-local playerGui = player:WaitForChild(“PlayerGui”)
-
-– Prevent duplicate menus
-local old = playerGui:FindFirstChild(“CART3R”)
-if old then
-old:Destroy()
-end
-
-local enabled = false
-
-local gui = Instance.new(“ScreenGui”)
-gui.Name = “CART3R”
+local gui = Instance.new("ScreenGui")
+gui.Name = "NuclearX"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = false
-gui.Parent = playerGui
+gui.Parent = player:WaitForChild("PlayerGui")
 
-– Main frame
-local frame = Instance.new(“Frame”)
-frame.Name = “Main”
-frame.Size = UDim2.fromOffset(260, 175)
-frame.Position = UDim2.new(0.5, -130, 0.5, -87)
-frame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
-frame.BorderSizePixel = 0
-frame.Parent = gui
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 390, 0, 440)
+main.Position = UDim2.new(0.5, -195, 0.5, -220)
+main.BackgroundColor3 = Color3.fromRGB(15, 17, 25)
+main.BorderSizePixel = 0
+main.Parent = gui
 
-local corner = Instance.new(“UICorner”)
+local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 12)
-corner.Parent = frame
+corner.Parent = main
 
-local stroke = Instance.new(“UIStroke”)
-stroke.Color = Color3.fromRGB(255, 0, 35)
-stroke.Thickness = 2
-stroke.Parent = frame
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 170, 255)
+stroke.Thickness = 1.5
+stroke.Parent = main
 
-– Title
-local title = Instance.new(“TextLabel”)
-title.Size = UDim2.new(1, 0, 0, 42)
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -50, 0, 50)
+title.Position = UDim2.new(0, 10, 0, 0)
 title.BackgroundTransparency = 1
-title.Text = “CART3R.JAILBREAK”
-title.TextColor3 = Color3.fromRGB(255, 30, 50)
-title.TextSize = 19
+title.Text = "NUCLEARX ULTIMATE"
+title.TextColor3 = Color3.fromRGB(0, 190, 255)
+title.TextSize = 20
 title.Font = Enum.Font.GothamBold
-title.Parent = frame
+title.Parent = main
 
-– Button creator
-local function createButton(name, text, y)
-local button = Instance.new(“TextButton”)
-button.Name = name
-button.Size = UDim2.new(0.88, 0, 0, 38)
-button.Position = UDim2.new(0.06, 0, 0, y)
-button.BackgroundColor3 = Color3.fromRGB(120, 0, 20)
-button.TextColor3 = Color3.new(1, 1, 1)
-button.TextSize = 14
-button.Font = Enum.Font.GothamBold
-button.Text = text
-button.AutoButtonColor = true
-button.Parent = frame
+local function makeButton(text, y, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -30, 0, 38)
+    button.Position = UDim2.new(0, 15, 0, y)
+    button.BackgroundColor3 = Color3.fromRGB(28, 34, 48)
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    button.Text = text
+    button.Parent = main
 
-local c = Instance.new("UICorner")
-c.CornerRadius = UDim.new(0, 8)
-c.Parent = button
-return button
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 7)
+    c.Parent = button
 
+    button.MouseButton1Click:Connect(callback)
+    return button
 end
 
-– Toggle button
-local toggle = createButton(
-“Toggle”,
-“AUTO RELOAD: OFF”,
-55
-)
-
-toggle.Activated:Connect(function()
-enabled = not enabled
-
-toggle.Text = enabled
-    and "AUTO RELOAD: ON"
-    or "AUTO RELOAD: OFF"
-
-end)
-
-– Hide button
-local hide = createButton(
-“Hide”,
-“HIDE MENU”,
-103
-)
-
-– Reopen button
-local reopen = Instance.new(“TextButton”)
-reopen.Name = “Reopen”
-reopen.Size = UDim2.fromOffset(105, 40)
-reopen.Position = UDim2.new(0, 12, 0.5, 0)
-reopen.BackgroundColor3 = Color3.fromRGB(100, 0, 20)
-reopen.Text = “CART3R”
-reopen.TextColor3 = Color3.new(1, 1, 1)
-reopen.TextSize = 15
-reopen.Font = Enum.Font.GothamBold
-reopen.Visible = false
-reopen.Parent = gui
-
-local rc = Instance.new(“UICorner”)
-rc.CornerRadius = UDim.new(0, 10)
-rc.Parent = reopen
-
-hide.Activated:Connect(function()
-frame.Visible = false
-reopen.Visible = true
-end)
-
-reopen.Activated:Connect(function()
-frame.Visible = true
-reopen.Visible = false
-end)
-
-– Status
-local status = Instance.new(“TextLabel”)
-status.Size = UDim2.new(1, 0, 0, 20)
-status.Position = UDim2.new(0, 0, 1, -23)
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, -30, 0, 35)
+status.Position = UDim2.new(0, 15, 0, 65)
 status.BackgroundTransparency = 1
-status.Text = “CART3R SYSTEM V3”
-status.TextColor3 = Color3.fromRGB(160, 160, 160)
-status.TextSize = 10
+status.TextColor3 = Color3.fromRGB(0, 200, 130)
+status.Text = "NuclearX Ready"
+status.TextSize = 14
 status.Font = Enum.Font.Gotham
-status.Parent = frame
+status.Parent = main
 
-print(“CART3R V3 Loaded Successfully”)
+local english = false
+
+makeButton("🌐 العربية / English", 110, function()
+    english = not english
+    title.Text = english and "NUCLEARX ULTIMATE" or "NuclearX النهائي"
+    status.Text = english and "System Ready" or "النظام جاهز"
+end)
+
+makeButton("🚀 Missile Calculator", 155, function()
+    status.Text = "Missile Calculator: Local Demo"
+end)
+
+makeButton("🛡️ Defense Monitor", 200, function()
+    status.Text = "Defense Monitor: No game data connected"
+end)
+
+makeButton("⚡ Boost Calculator", 245, function()
+    status.Text = "Boost Calculator: Ready"
+end)
+
+makeButton("👻 Ghost Missile Preview", 290, function()
+    status.Text = "Ghost Missile: Visual Preview Only"
+end)
+
+makeButton("📊 Island Statistics", 335, function()
+    status.Text = "Island Statistics: Local Demo"
+end)
+
+makeButton("❌ Close Menu", 380, function()
+    gui:Destroy()
+end)
+
+-- Drag support
+local UserInputService = game:GetService("UserInputService")
+local dragging = false
+local dragStart
+local startPos
+
+main.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
